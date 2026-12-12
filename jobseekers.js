@@ -116,7 +116,7 @@ if (shareNative) {
   if (navigator.share) {
     shareNative.hidden = false;
     shareNative.addEventListener('click', function () {
-      navigator.share({ title: 'Discover First', text: SHARE_TEXT, url: withSrc(SHARE_URL, 'native') }).catch(function () {});
+      navigator.share({ title: 'DiscoverFirst.co', text: SHARE_TEXT, url: withSrc(SHARE_URL, 'native') }).catch(function () {});
     });
   }
 }

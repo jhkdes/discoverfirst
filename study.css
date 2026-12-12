@@ -20,6 +20,7 @@
 .report-form .btn:disabled { cursor: default; filter: none; opacity: .85; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
 .form-status { min-height: 1.5em; margin-top: .75rem; font-size: 15px; color: var(--ink); }
+.form-status:empty { min-height: 0; margin: 0; }
 .form-status.is-error { color: var(--danger); }
 .form-status.is-ok { color: var(--ink); font-weight: 500; }
 .form-note { font-size: 13px; color: var(--ink-muted); margin-top: .5rem; }

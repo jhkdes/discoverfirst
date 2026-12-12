@@ -3,585 +3,74 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Tools, frameworks, and a community of PMs doing product discovery the right way — even when the org makes it hard." />
-  <title>Discover First — Enterprise B2B Product Discovery</title>
+  <meta name="description" content="Short studies run with AI voice interviews. Share about 15 minutes of your experience, and get what we learn from people like you." />
+  <title>DiscoverFirst.co: research you take part in</title>
+
+  <meta property="og:title" content="DiscoverFirst.co: research you take part in" />
+  <meta property="og:description" content="Short studies run with AI voice interviews. Share about 15 minutes of your experience, and get what we learn from people like you." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://discoverfirst.co/" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
-
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --color-bg: #faf8f3;
-      --color-surface: #ffffff;
-      --color-sunken: #efece4;
-      --color-border: #e6e2d8;
-      --color-line-strong: #8e8878;
-      --color-text-primary: #141828;
-      --color-text-secondary: #5b6070;
-      --color-text-muted: #5b6070;
-      --color-accent: #4338ca;
-      --color-accent-bg: #eef0ff;
-      --color-accent-text: #4338ca;
-      --color-on-accent: #ffffff;
-      --radius: 8px;
-      --font-display: "Bricolage Grotesque", "Instrument Sans", system-ui, sans-serif;
-      --font-sans: "Instrument Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
-    }
-
-    body {
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.625;
-      color: var(--color-text-primary);
-      background: var(--color-bg);
-    }
-
-    a { color: inherit; text-decoration: none; }
-    h1, h2, h3, h4 { font-family: var(--font-display); }
-
-    .container {
-      max-width: 680px;
-      margin: 0 auto;
-      padding: 0 1.5rem;
-    }
-
-    /* NAV */
-    .site-nav {
-      background: var(--color-bg);
-      border-bottom: 1px solid var(--color-border);
-    }
-    .site-nav .container {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-top: 1.1rem;
-      padding-bottom: 1.1rem;
-    }
-
-    .nav-logo {
-      font-family: var(--font-display);
-      font-size: 18px;
-      font-weight: 700;
-      color: var(--color-text-primary);
-    }
-
-    .nav-logo span {
-      color: var(--color-accent);
-    }
-
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      align-items: center;
-    }
-
-    .nav-links a {
-      font-size: 14px;
-      color: var(--color-text-secondary);
-      transition: color 0.15s;
-    }
-
-    .nav-links a:hover { color: var(--color-text-primary); }
-
-    .nav-links .btn-outline {
-      color: var(--color-text-primary);
-      border: 1px solid var(--color-line-strong);
-      padding: 6px 14px;
-      border-radius: var(--radius);
-      font-size: 14px;
-      transition: border-color 0.15s, background 0.15s;
-    }
-
-    .nav-links .btn-outline:hover {
-      background: var(--color-sunken);
-    }
-
-    /* HERO */
-    .hero {
-      padding: 4rem 0 3rem;
-    }
-
-    .badge {
-      display: inline-block;
-      background: var(--color-accent-bg);
-      color: var(--color-accent-text);
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      padding: 4px 12px;
-      border-radius: var(--radius);
-      margin-bottom: 1.25rem;
-    }
-
-    .hero h1 {
-      font-size: 40px;
-      font-weight: 700;
-      line-height: 44px;
-      letter-spacing: -0.015em;
-      margin-bottom: 1rem;
-    }
-
-    .hero p {
-      font-size: 18px;
-      color: var(--color-text-secondary);
-      max-width: 500px;
-      margin-bottom: 2rem;
-    }
-
-    /* EMAIL FORM */
-    .email-form {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 0.75rem;
-    }
-
-    .email-form input[type="email"] {
-      flex: 1;
-      min-width: 220px;
-      height: 42px;
-      padding: 0 14px;
-      font-size: 14px;
-      font-family: inherit;
-      border: 1px solid var(--color-line-strong);
-      border-radius: var(--radius);
-      outline: none;
-      color: var(--color-text-primary);
-      background: var(--color-surface);
-      transition: border-color 0.15s;
-    }
-
-    .email-form input[type="email"]::placeholder {
-      color: var(--color-text-muted);
-    }
-
-    .email-form input[type="email"]:focus {
-      border-color: var(--color-accent);
-      box-shadow: 0 0 0 2px var(--color-bg), 0 0 0 4px var(--color-accent);
-    }
-
-    .email-form button {
-      height: 42px;
-      padding: 0 20px;
-      font-size: 16px;
-      font-family: inherit;
-      font-weight: 600;
-      color: var(--color-on-accent);
-      background: var(--color-accent);
-      border: none;
-      border-radius: var(--radius);
-      cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-
-    .email-form button:hover { filter: brightness(1.08); }
-    .email-form button:disabled { background: var(--color-text-secondary); cursor: default; filter: none; }
-
-    .form-note {
-      font-size: 12px;
-      color: var(--color-text-muted);
-    }
-
-    /* DIVIDER */
-    .divider {
-      border: none;
-      border-top: 1px solid var(--color-border);
-      margin: 2.5rem 0;
-    }
-
-    /* SECTION LABEL */
-    .section-label {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-text-muted);
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-bottom: 1.25rem;
-    }
-
-    /* FEATURE CARDS */
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 12px;
-      margin-bottom: 2.5rem;
-    }
-
-    .card {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-      padding: 1.25rem;
-    }
-
-    .card-icon {
-      color: var(--color-text-primary);
-      margin-bottom: 10px;
-    }
-
-    .card-icon svg {
-      width: 20px;
-      height: 20px;
-    }
-
-    .card h3 {
-      font-size: 16px;
-      font-weight: 600;
-      margin-bottom: 4px;
-    }
-
-    .card p {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-      line-height: 1.5;
-    }
-
-    /* CHALLENGES SECTION */
-    .challenges {
-      margin-bottom: 2.5rem;
-    }
-
-    .challenge-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .challenge-item {
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      padding: 1.1rem 0;
-      border-bottom: 1px solid var(--color-border);
-    }
-
-    .challenge-item:first-child {
-      border-top: 1px solid var(--color-border);
-    }
-
-    .challenge-number {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--color-accent-text);
-      background: var(--color-accent-bg);
-      border-radius: var(--radius);
-      padding: 2px 8px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .challenge-content h4 {
-      font-size: 15px;
-      font-weight: 600;
-      margin-bottom: 2px;
-    }
-
-    .challenge-content p {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-      line-height: 1.5;
-    }
-
-    /* QUOTE */
-    .quote {
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-      padding: 1.25rem 1.5rem;
-      margin-bottom: 2.5rem;
-    }
-
-    .quote p {
-      font-size: 15px;
-      color: var(--color-text-secondary);
-      line-height: 1.7;
-      font-style: italic;
-      margin-bottom: 0.5rem;
-    }
-
-    .quote cite {
-      font-size: 12px;
-      color: var(--color-text-muted);
-      font-style: normal;
-    }
-
-    /* STUDY CARD */
-    .study-card {
-      display: block;
-      background: var(--color-surface);
-      border: 1px solid var(--color-border);
-      border-radius: 14px;
-      padding: 1.5rem;
-      margin-bottom: 0.5rem;
-      transition: border-color 0.15s;
-    }
-
-    .study-card:hover { border-color: var(--color-line-strong); }
-    .study-card:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 2px; }
-
-    .study-label {
-      display: block;
-      font-family: var(--font-mono);
-      font-size: 12px;
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: var(--color-accent);
-      margin-bottom: 0.5rem;
-    }
-
-    .study-title {
-      display: block;
-      font-family: var(--font-display);
-      font-size: 20px;
-      font-weight: 600;
-      line-height: 1.3;
-      color: var(--color-text-primary);
-      margin-bottom: 0.4rem;
-    }
-
-    .study-body {
-      display: block;
-      font-size: 14px;
-      line-height: 1.55;
-      color: var(--color-text-secondary);
-      margin-bottom: 0.9rem;
-    }
-
-    .study-cta {
-      display: inline-block;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--color-accent);
-      border-bottom: 2px solid var(--color-accent);
-    }
-
-    /* FOOTER */
-    footer {
-      background: var(--color-bg);
-      border-top: 1px solid var(--color-border);
-      padding: 1.75rem 0;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    footer p {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-    }
-
-    footer a {
-      font-size: 13px;
-      color: var(--color-text-secondary);
-    }
-
-    footer a:hover { color: var(--color-text-primary); }
-
-    /* RESPONSIVE */
-    @media (max-width: 640px) {
-      .hero h1 { font-size: 30px; line-height: 34px; }
-      .nav-links a:not(.btn-outline) { display: none; }
-    }
-  </style>
+  <link rel="stylesheet" href="jobseekers.css" />
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
-  <header class="site-nav">
+  <header class="site-nav global-nav">
     <div class="container">
-      <div class="nav-logo">discover<span>first</span>.co</div>
-      <div class="nav-links">
-        <a href="#challenges">challenges</a>
-        <a href="#community">community</a>
-        <a href="/ai-study">research</a>
-        <a href="/about">about</a>
-        <a href="#join" class="btn-outline">join free</a>
-      </div>
+      <a class="nav-logo" href="/">discover<span>first</span>.co</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/pm">For product managers and leaders</a>
+        <a href="/job-seekers">For job seekers</a>
+        <a href="/suggest-topic" class="nav-button">Suggest a topic</a>
+      </nav>
     </div>
   </header>
 
-  <div class="container">
-
+  <main>
     <section class="hero">
-      <div class="badge">for enterprise B2B product managers</div>
-      <h1>Find the customer problem<br>before you build.</h1>
-      <p>Tools, frameworks, and a community of PMs doing product discovery the right way — even when the org makes it hard.</p>
-
-      <div class="email-form" id="join">
-        <input type="email" id="hero-email" placeholder="you@company.com" />
-        <button onclick="openForm('hero-email')">Get early access</button>
-      </div>
-      <p class="form-note">Free to join &middot; No spam</p>
-    </section>
-
-    <a class="study-card" href="/ai-study">
-      <span class="study-label">New study &middot; 32 product managers</span>
-      <span class="study-title">From usage to judgment: how AI is reshaping the PM's job</span>
-      <span class="study-body">28 of 32 PMs use AI several times a day. What separates them is how much context they give it, how hard they check it, and whether their company helps.</span>
-      <span class="study-cta">Get the report &rarr;</span>
-    </a>
-
-    <hr class="divider" />
-
-    <section id="challenges">
-      <p class="section-label">challenges we solve</p>
-      <ul class="challenge-list">
-
-        <li class="challenge-item">
-          <span class="challenge-number">01</span>
-          <div class="challenge-content">
-            <h4>Sales and CSMs block customer access</h4>
-            <p>Account teams control customer relationships and won't let you talk directly — protecting deals, avoiding surprises, or simply not seeing research as their problem.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">02</span>
-          <div class="challenge-content">
-            <h4>What customers say doesn't match what they do</h4>
-            <p>Enterprise buyers are polite and deferential. Interview data and in-app behavioral data from the same users often tell completely different stories.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">03</span>
-          <div class="challenge-content">
-            <h4>Leadership skips discovery and dictates the roadmap</h4>
-            <p>Even when you have the skills, you don't always have permission. Top-down roadmaps, fixed timelines, and command-and-control cultures treat discovery as a luxury.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">04</span>
-          <div class="challenge-content">
-            <h4>Insights get shelved before they influence anything</h4>
-            <p>Running interviews is only half the problem. Getting findings to influence what gets built — past leadership skepticism and existing commitments — is the other half.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">05</span>
-          <div class="challenge-content">
-            <h4>Too many stakeholders, too few clear problem owners</h4>
-            <p>Enterprise buying groups now average 11+ stakeholders. The person who feels the pain daily is rarely the same as the buyer, the champion, or the decision-maker.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">06</span>
-          <div class="challenge-content">
-            <h4>Prototype quality wars with sales</h4>
-            <p>PMs need rough, throwaway prototypes. Sales insists on polished demos. The result: over-engineered prototypes that generate feedback on execution, not the underlying problem.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">07</span>
-          <div class="challenge-content">
-            <h4>Invisible problems and slow feedback cycles</h4>
-            <p>Enterprise users normalize workarounds and rarely articulate root causes. With 6–18 month sales cycles, feedback loops are slow and validation arrives long after you needed it.</p>
-          </div>
-        </li>
-
-        <li class="challenge-item">
-          <span class="challenge-number">08</span>
-          <div class="challenge-content">
-            <h4>Early commitments limit future discovery</h4>
-            <p>Architectural, contractual, and roadmap commitments made to early customers quietly reduce your ability to pivot. Discovery gets harder as the product matures.</p>
-          </div>
-        </li>
-
-      </ul>
-    </section>
-
-    <hr class="divider" />
-
-    <div class="quote">
-      <p>"The most common blocker I heard across all my client work was: my sales team doesn't want me to talk to a customer."</p>
-      <cite>— Teresa Torres, author of Continuous Discovery Habits</cite>
-    </div>
-
-    <section id="community">
-      <p class="section-label">what you get</p>
-      <div class="cards">
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
-          <h3>Community</h3>
-          <p>PMs navigating the same discovery walls you are — share tactics, swap war stories.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></svg></div>
-          <h3>Tools</h3>
-          <p>Templates and frameworks built specifically for enterprise B2B discovery constraints.</p>
-        </div>
-        <div class="card">
-          <div class="card-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg></div>
-          <h3>Guides</h3>
-          <p>Real tactics for getting past sales gatekeepers and finding the right customer to talk to.</p>
-        </div>
+      <div class="container narrow">
+        <h1>Take part in research, and learn from community</h1>
+        <p class="lede">DiscoverFirst.co runs short studies with AI voice interviews. Share about 15 minutes of your experience, and get what we learn from people like you.</p>
       </div>
     </section>
 
-    <hr class="divider" />
-
-    <section style="margin-bottom: 3rem;">
-      <p class="section-label">join the waitlist</p>
-      <p style="font-size: 15px; color: var(--color-text-secondary); margin-bottom: 1.5rem;">We're building this in the open. Early members get free access to everything and a say in what we build first.</p>
-      <div class="email-form">
-        <input type="email" id="footer-email" placeholder="you@company.com" />
-        <button onclick="openForm('footer-email')">Join the waitlist</button>
+    <section class="block">
+      <div class="container narrow">
+        <h2>Which describes you?</h2>
+        <div class="doors">
+          <a class="door" href="/pm">
+            <span class="door-title">Product managers and leaders</span>
+            <span class="door-meta">2 studies &middot; 1 open now</span>
+            <span class="door-go" aria-hidden="true">&rarr;</span>
+          </a>
+          <a class="door" href="/job-seekers">
+            <span class="door-title">Job seekers</span>
+            <span class="door-meta">1 study &middot; open now</span>
+            <span class="door-go" aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
+        <a class="door door-small" href="/suggest-group">
+          <span class="door-title">Don't see your group?</span>
+          <span class="door-meta">Tell us who to study next &rarr;</span>
+        </a>
       </div>
-      <p class="form-note">Free to join &middot; No spam</p>
     </section>
-
-    </div>
+  </main>
 
   <footer>
-    <div class="container footer-inner">
-      <p>&copy; 2026 discoverfirst.co</p>
-      <a href="mailto:jkim@discoverfirst.co">jkim@discoverfirst.co</a>
+    <div class="container">
+      <span>&copy; 2026 discoverfirst.co</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="mailto:jkim@discoverfirst.co">Contact</a>
+        <a href="/suggest-group">Who should we study next?</a>
+      </nav>
     </div>
   </footer>
-
-  <script>
-    var GOOGLE_FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSdq9QbiXraQ2cZqICSUYqOqBwwYv8otNwiYx3c5WMY_-EWIXQ/viewform';
-    var ENTRY_ID = 'entry.2034024023';
-
-    function openForm(inputId) {
-      var input = document.getElementById(inputId);
-      var btn = input.nextElementSibling;
-      var email = input.value.trim();
-
-      if (!email || !email.includes('@')) {
-        input.focus();
-        input.style.borderColor = '#b42318';
-        setTimeout(function() { input.style.borderColor = ''; }, 2000);
-        return;
-      }
-
-      var url = GOOGLE_FORM_BASE + '?usp=pp_url&' + ENTRY_ID + '=' + encodeURIComponent(email);
-      window.open(url, '_blank');
-      btn.textContent = "Check the new tab!";
-      btn.style.background = '#5b6070';
-      btn.disabled = true;
-      input.disabled = true;
-    }
-  </script>
 
 </body>
 </html>

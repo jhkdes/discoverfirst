@@ -1,0 +1,80 @@
+/* Site-wide navigation, router, study cards, chat panel and forms. Loaded after jobseekers.css. */
+:root {
+  --paper: #faf8f3; --paper-raised: #ffffff; --paper-sunken: #efece4; --grid-line: #e6e2d8; --line-strong: #8e8878;
+  --ink: #141828; --ink-muted: #5b6070; --indigo: #4338ca; --indigo-soft: #eef0ff; --danger: #b42318;
+}
+
+/* NAV: audience links stay visible on small screens */
+.global-nav .container { max-width: 1040px; flex-wrap: wrap; gap: 8px 24px; }
+.global-nav .nav-links { flex-wrap: wrap; gap: 8px 24px; }
+.global-nav .nav-links a { display: inline-block; font-size: 14px; color: var(--ink-muted); }
+.global-nav .nav-links a:hover, .global-nav .nav-links a[aria-current="page"] { color: var(--ink); }
+.global-nav .nav-links a.nav-button { color: var(--ink); border: 1px solid var(--line-strong); border-radius: 8px; padding: 4px 14px; }
+.global-nav .nav-links a.nav-button:hover { background: var(--paper-sunken); }
+.footer-links { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+.breadcrumb { padding: .75rem 0; font-size: 13px; color: var(--ink-muted); border-bottom: 1px solid var(--grid-line); }
+.breadcrumb ol { list-style: none; display: flex; flex-wrap: wrap; gap: 8px; }
+.breadcrumb li + li::before { content: "\203A"; margin-right: 8px; }
+.breadcrumb a:hover { color: var(--ink); text-decoration: underline; }
+
+.status { display: table; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 12px; line-height: 16px; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 8px; margin-bottom: .75rem; }
+.status-running { background: var(--indigo-soft); color: var(--indigo); }
+.status-done { background: var(--paper-sunken); color: var(--ink); }
+
+/* ROUTER */
+.doors { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.25rem; margin-bottom: 1.25rem; }
+.door { display: flex; flex-direction: column; gap: .5rem; background: var(--paper-raised); border: 1px solid var(--grid-line); border-radius: 14px; padding: 1.5rem; transition: border-color .15s; }
+.door:hover { border-color: var(--line-strong); }
+.door-title { font-family: "Bricolage Grotesque", system-ui, sans-serif; font-size: 22px; font-weight: 600; line-height: 28px; }
+.door-meta { font-size: 14px; color: var(--ink-muted); }
+.door-go { margin-top: auto; color: var(--indigo); font-weight: 600; }
+.door-small { flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; }
+.door-small .door-title { font-size: 17px; }
+
+/* STUDY CARD */
+.study-card { background: var(--paper-raised); border: 1px solid var(--grid-line); border-radius: 14px; padding: 1.75rem; }
+.study-card h2 { font-size: 22px; line-height: 28px; }
+.study-facts { display: grid; grid-template-columns: 90px 1fr; gap: 8px 12px; font-size: 15px; margin-bottom: 1.5rem; }
+.study-facts dt, .card-intro { color: var(--ink-muted); }
+.key-findings { margin: .5rem 0 1.5rem 1.25rem; font-size: 15px; }
+.key-findings li { margin-bottom: .4rem; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.card-more { margin-top: 1rem; font-size: 14px; }
+.btn-ghost { background: var(--paper-raised); color: var(--ink); border-color: var(--line-strong); }
+.btn-ghost:hover { background: var(--paper-sunken); }
+
+/* CHAT BUTTON beside the main action */
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+.chat-note { max-width: 520px; }
+.final .cta-row { justify-content: center; }
+.final .chat-note { margin-left: auto; margin-right: auto; }
+section.block.suggest-strip { padding: 2rem 0; border-top: 1px solid var(--grid-line); text-align: center; }
+
+/* FORMS */
+.form-page { max-width: 560px; }
+.form-page h1 { font-size: 32px; line-height: 38px; margin-bottom: .75rem; }
+.suggest-form { display: flex; flex-direction: column; gap: .5rem; }
+.suggest-form [data-show-when] { display: flex; flex-direction: column; gap: .5rem; }
+.suggest-form[hidden], .suggest-form [hidden] { display: none; }
+.suggest-form label { font-weight: 600; font-size: 14px; margin-top: .75rem; }
+.suggest-form .optional, .suggest-form label.check { font-weight: 400; color: var(--ink-muted); }
+.suggest-form input[type="text"], .suggest-form input[type="email"], .suggest-form select, .suggest-form textarea { font: inherit; font-size: 16px; width: 100%; padding: 9px 12px; border: 1px solid var(--line-strong); border-radius: 8px; background: var(--paper-raised); color: var(--ink); }
+.suggest-form .hp { position: absolute; left: -9999px; }
+.suggest-form .btn { margin-top: 1rem; }
+.form-status.is-error { color: var(--danger); }
+
+.about-links { display: flex; flex-direction: column; gap: .5rem; font-weight: 600; color: var(--indigo); }
+
+@media (max-width: 560px) {
+  .doors { grid-template-columns: 1fr; }
+  .study-card { padding: 1.25rem; }
+  .study-facts { grid-template-columns: 1fr; gap: 0; }
+  .study-facts dd { margin-bottom: .75rem; }
+  .card-actions .btn, .cta-row .btn { width: 100%; }
+}
+
+/* about.html does not load the footer row from jobseekers.css on its own */
+footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }

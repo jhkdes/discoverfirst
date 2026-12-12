@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Why Discover First exists: lowering the cost of problem discovery so more customer-ready products get built." />
-  <title>About — Discover First</title>
+  <meta name="description" content="DiscoverFirst.co studies people's real problems, gives what we learn back to those who share them, and connects them with the builders who can help." />
+  <title>About — DiscoverFirst.co</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -350,33 +350,34 @@
     .prose p:not(.section-label) { font-size: 16px; color: var(--color-text-secondary); margin-bottom: 1.1rem; }
     .prose p:last-child { margin-bottom: 0; }
     .prose strong { color: var(--color-text-primary); font-weight: 500; }
+    .prose a { color: var(--color-accent); font-weight: 600; text-decoration: underline; }
     .mission p { font-size: 17px; font-style: normal; color: var(--color-text-primary); }
   </style>
+  <link rel="stylesheet" href="site.css" />
 </head>
 <body>
 
-  <header class="site-nav">
+  <header class="site-nav global-nav">
     <div class="container">
-      <div class="nav-logo"><a href="/">discover<span>first</span>.co</a></div>
-      <div class="nav-links">
-        <a href="/#challenges">challenges</a>
-        <a href="/ai-study">research</a>
-        <a href="/about" class="active">about</a>
-        <a href="#join" class="btn-outline">join free</a>
-      </div>
+      <a class="nav-logo" href="/">discover<span>first</span>.co</a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="/pm">For product managers and leaders</a>
+        <a href="/job-seekers">For job seekers</a>
+        <a href="/suggest-topic" class="nav-button">Suggest a topic</a>
+      </nav>
     </div>
   </header>
 
   <div class="container">
 
     <section class="hero">
-      <div class="badge">about discover first</div>
-      <h1>Product discovery<br>shouldn't be this expensive.</h1>
-      <p>PMs are told to talk to customers. Almost nothing in an enterprise B2B org is set up to let them. I'm building Discover First to change that.</p>
+      <div class="badge">about discoverfirst.co</div>
+      <h1>Real problems, straight from<br>the people who have them.</h1>
+      <p>Most people never hear what others in their situation are up against, and builders often guess. I'm building DiscoverFirst.co to change that.</p>
     </section>
 
     <div class="quote mission">
-      <p>Discover First's mission is to lower the cost of problem discovery, so more customer-ready products get built.</p>
+      <p>DiscoverFirst.co studies people's real problems, gives what we learn back to those who share them, and connects them with the builders who can help.</p>
     </div>
 
     <hr class="divider" />
@@ -386,7 +387,7 @@
       <p>I've spent 25+ years building and shipping enterprise products in regulated B2B industries. Over that time, one pattern kept repeating: <strong>product managers are told to talk to customers, and they know they need to, but they aren't set up to do it.</strong></p>
       <p>Customer relationships belong to account managers and customer success. To get on a call, a PM has to ask permission, because nobody wants a product conversation to get in the way of a deal or a renewal. Sellers are chasing quota and delivering what's already been promised. A PM showing up with new ideas looks like a risk, not a help.</p>
       <p>Even when permission comes through, the hard part isn't over. A discovery call is a low priority for the customer. It gets squeezed between time zones and pushed back again and again. And it's often run by a PM who was never taught how to do discovery well.</p>
-      <p>At first I thought this was specific to the companies I worked at. It isn't. The more I looked, the clearer it became that this is how enterprise B2B works almost everywhere. That's why Discover First exists.</p>
+      <p>At first I thought this was specific to the companies I worked at. It isn't. The more I looked, the clearer it became that this is how enterprise B2B works almost everywhere. That's why DiscoverFirst.co exists.</p>
     </section>
 
     <section class="prose">
@@ -416,8 +417,8 @@
         <li class="challenge-item">
           <span class="challenge-number">02</span>
           <div class="challenge-content">
-            <h4>Discovery is a relationship, not a research project</h4>
-            <p>The people who report a problem can become design partners, then beta customers, then paying customers.</p>
+            <h4>Research should lead to relationships</h4>
+            <p>Short interviews with many people show which problems are common. Those who have them can become design partners, then beta customers, then paying customers.</p>
           </div>
         </li>
         <li class="challenge-item">
@@ -431,55 +432,35 @@
     </section>
 
     <section class="prose">
+      <p class="section-label">the studies</p>
+      <p>DiscoverFirst.co now runs short studies with AI voice interviews. You share about 15 minutes of your experience, and get what we learn from people like you. Today the studies are about how product teams are adopting AI, and where the job search gets stuck.</p>
+    </section>
+
+    <section class="prose">
       <p class="section-label">who's behind this</p>
-      <p>Discover First is one veteran product manager (me) working alongside AI models, Claude and ChatGPT, to research, write, and build faster than I could alone. It fits the mission: if AI can lower the cost of building, discovery should get cheaper too.</p>
+      <p>DiscoverFirst.co is one veteran product manager (me) working alongside AI models, Claude and ChatGPT, to research, write, and build faster than I could alone. It fits the mission: if AI can lower the cost of building, discovery should get cheaper too.</p>
+      <p><a href="https://www.linkedin.com/in/jaehkim/" target="_blank" rel="noopener">Jae Kim on LinkedIn <span aria-hidden="true">&#8599;</span></a></p>
     </section>
 
     <hr class="divider" />
 
-    <section style="margin-bottom: 3rem;" id="join">
-      <p class="section-label">join the waitlist</p>
-      <p style="font-size: 15px; color: var(--color-text-secondary); margin-bottom: 1.5rem;">I'm building this in the open. Early members get free access to everything and a say in what gets built first.</p>
-      <div class="email-form">
-        <input type="email" id="about-email" placeholder="you@company.com" />
-        <button onclick="openForm('about-email')">Join the waitlist</button>
-      </div>
-      <p class="form-note">Free to join &middot; No spam</p>
+    <section style="margin-bottom: 3rem;">
+      <p class="section-label">take part</p>
+      <p class="about-links"><a href="/pm">For product managers and leaders &rarr;</a><a href="/job-seekers">For job seekers &rarr;</a></p>
     </section>
 
     </div>
 
   <footer>
-    <div class="container footer-inner">
-      <p>&copy; 2026 discoverfirst.co</p>
-      <a href="mailto:jkim@discoverfirst.co">jkim@discoverfirst.co</a>
+    <div class="container">
+      <span>&copy; 2026 discoverfirst.co</span>
+      <nav class="footer-links" aria-label="Footer">
+        <a href="/about">About</a>
+        <a href="mailto:jkim@discoverfirst.co">Contact</a>
+        <a href="/suggest-group">Who should we study next?</a>
+      </nav>
     </div>
   </footer>
-
-  <script>
-    var GOOGLE_FORM_BASE = 'https://docs.google.com/forms/d/e/1FAIpQLSdq9QbiXraQ2cZqICSUYqOqBwwYv8otNwiYx3c5WMY_-EWIXQ/viewform';
-    var ENTRY_ID = 'entry.2034024023';
-
-    function openForm(inputId) {
-      var input = document.getElementById(inputId);
-      var btn = input.nextElementSibling;
-      var email = input.value.trim();
-
-      if (!email || !email.includes('@')) {
-        input.focus();
-        input.style.borderColor = '#b42318';
-        setTimeout(function() { input.style.borderColor = ''; }, 2000);
-        return;
-      }
-
-      var url = GOOGLE_FORM_BASE + '?usp=pp_url&' + ENTRY_ID + '=' + encodeURIComponent(email);
-      window.open(url, '_blank');
-      btn.textContent = "Check the new tab!";
-      btn.style.background = '#5b6070';
-      btn.disabled = true;
-      input.disabled = true;
-    }
-  </script>
 
 </body>
 </html>
