@@ -78,3 +78,6 @@ section.block.suggest-strip { padding: 2rem 0; border-top: 1px solid var(--grid-
 
 /* about.html does not load the footer row from jobseekers.css on its own */
 footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; }
+
+.plain-list { list-style: none; padding: 0; display: flex; flex-direction: column; gap: .75rem; font-size: 17px; }
+.plain-list li { padding-left: 1rem; border-left: 3px solid var(--indigo-soft); }
